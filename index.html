@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jannai Miller - Professional Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(30, 144, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 3rem 0;
+            text-align: center;
+            border-bottom: 3px solid #1e90ff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(30, 144, 255, 0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #4fc3f7;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 20px rgba(79, 195, 247, 0.5);
+            font-weight: 700;
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            color: #81d4fa;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-info span {
+            color: #e3f2fd;
+            background: rgba(30, 144, 255, 0.2);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            border: 2px solid #1e90ff;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .contact-info span:hover {
+            background: rgba(30, 144, 255, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30, 144, 255, 0.3);
+        }
+
+        /* Main Content */
+        main {
+            padding: 3rem 0;
+        }
+
+        .section {
+            background: rgba(30, 144, 255, 0.05);
+            margin: 2.5rem 0;
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid rgba(30, 144, 255, 0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1e90ff, #4fc3f7, #81d4fa);
+        }
+
+        .section h3 {
+            color: #4fc3f7;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #1e90ff;
+            padding-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Experience Grid */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .job-card {
+            background: rgba(30, 144, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid #4fc3f7;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .job-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(30, 144, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .job-card:hover::before {
+            left: 100%;
+        }
+
+        .job-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(30, 144, 255, 0.4);
+            border-left-color: #81d4fa;
+        }
+
+        .job-title {
+            color: #4fc3f7;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+        }
+
+        .company {
+            color: #81d4fa;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .date {
+            color: #b3e5fc;
+            font-style: italic;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .job-description {
+            color: #e3f2fd;
+            line-height: 1.7;
+        }
+
+        .job-description li {
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+        }
+
+        /* Education & Certifications */
+        .edu-cert-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 1.5rem;
+        }
+
+        .edu-section, .cert-section {
+            background: rgba(30, 144, 255, 0.08);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(30, 144, 255, 0.2);
+        }
+
+        .edu-section h4, .cert-section h4 {
+            color: #4fc3f7;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            text-align: center;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #1e90ff;
+        }
+
+        .edu-item, .cert-item {
+            background: rgba(30, 144, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(79, 195, 247, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .edu-item:hover, .cert-item:hover {
+            background: rgba(30, 144, 255, 0.15);
+            transform: translateX(5px);
+        }
+
+        .edu-title, .cert-title {
+            color: #4fc3f7;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .edu-school, .cert-org {
+            color: #81d4fa;
+            margin-bottom: 0.3rem;
+        }
+
+        .edu-date {
+            color: #b3e5fc;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, rgba(30, 144, 255, 0.2), rgba(79, 195, 247, 0.1));
+            color: #e3f2fd;
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 15px;
+            border: 2px solid #1e90ff;
+            transition: all 0.4s ease;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(79, 195, 247, 0.3), rgba(129, 212, 250, 0.2));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .skill-item:hover::before {
+            opacity: 1;
+        }
+
+        .skill-item:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 30px rgba(30, 144, 255, 0.4);
+            border-color: #4fc3f7;
+        }
+
+        /* References */
+        .ref-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .ref-card {
+            background: rgba(30, 144, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid rgba(30, 144, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .ref-card:hover {
+            background: rgba(30, 144, 255, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(30, 144, 255, 0.3);
+        }
+
+        .ref-name {
+            color: #4fc3f7;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+        }
+
+        .ref-title {
+            color: #81d4fa;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .ref-email {
+            color: #b3e5fc;
+            background: rgba(30, 144, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            border: 1px solid rgba(30, 144, 255, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero h2 {
+                font-size: 1.4rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .edu-cert-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+
+            .section h3 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Scroll Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #1e90ff, #4fc3f7);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #4fc3f7, #81d4fa);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="hero">
+                <h1>Jannai Miller</h1>
+                <h2>IT & Hospitality Management Professional</h2>
+                <div class="contact-info">
+                    <span>📧 jannaimiller22@gmail.com</span>
+                    <span>📱 740-707-4872</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Experience Section -->
+            <section class="section">
+                <h3>Professional Experience</h3>
+                <div class="experience-grid">
+                    <div class="job-card">
+                        <div class="job-title">Banquet Server / Food Runner / Busser</div>
+                        <div class="company">Greater Columbus Convention Center - Levy Restaurants</div>
+                        <div class="date">June 2024 - Present</div>
+                        <div class="job-description">Working as a Banquet Server, Busser and Food Runner at large events, delivering exceptional service in high-volume convention settings.</div>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="job-title">Server / Host</div>
+                        <div class="company">Aladdin's Eatery</div>
+                        <div class="date">July 2024 - Present</div>
+                        <div class="job-description">Working as a Server, upselling items and providing excellent customer service in a dynamic restaurant environment.</div>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="job-title">Front Desk Agent / Housekeeper</div>
+                        <div class="company">The Lodge at Hocking College, Nelsonville, Ohio</div>
+                        <div class="date">Aug 2023 - May 2024</div>
+                        <div class="job-description">Working as a Front Desk Agent interacting with guests daily and as a housekeeper to maintain high property standards.</div>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="job-title">Filing Clerk</div>
+                        <div class="company">Western Regional Health Authority, St. James, Jamaica</div>
+                        <div class="date">Sept 2022</div>
+                        <div class="job-description">
+                            <ul>
+                                <li>Assisted with controlling the spread of COVID-19 through public education initiatives</li>
+                                <li>Supported Food Handlers Training alongside certified Public Health Inspectors</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education & Certifications -->
+            <section class="section">
+                <h3>Education & Certifications</h3>
+                <div class="edu-cert-grid">
+                    <div class="edu-section">
+                        <h4>🎓 Education</h4>
+                        <div class="edu-item">
+                            <div class="edu-title">Master of Science in Information Technology</div>
+                            <div class="edu-school">Franklin University</div>
+                            <div class="edu-date">August 2025 - Present</div>
+                        </div>
+                        <div class="edu-item">
+                            <div class="edu-title">Bachelor of Science in Hospitality Management</div>
+                            <div class="edu-school">Western Hospitality Institute</div>
+                            <div class="edu-date">June 2024 - June 2025</div>
+                        </div>
+                        <div class="edu-item">
+                            <div class="edu-title">Associate of Science in Hospitality Events Management</div>
+                            <div class="edu-school">Hocking College</div>
+                            <div class="edu-date">Aug 2023 - May 2024</div>
+                        </div>
+                        <div class="edu-item">
+                            <div class="edu-title">Associate of Science in Tourism Management</div>
+                            <div class="edu-school">Western Hospitality Institute</div>
+                            <div class="edu-date">Sept 2022 - July 2023</div>
+                        </div>
+                        <div class="edu-item">
+                            <div class="edu-title">High School Diploma</div>
+                            <div class="edu-school">Herbert Morrison Technical High School</div>
+                            <div class="edu-date">Sept 2016 - July 2023</div>
+                        </div>
+                    </div>
+
+                    <div class="cert-section">
+                        <h4>🏆 Certifications</h4>
+                        <div class="cert-item">
+                            <div class="cert-title">Safety and Sanitation</div>
+                            <div class="cert-org">ServSafe Certification</div>
+                        </div>
+                        <div class="cert-item">
+                            <div class="cert-title">Housekeeping Management</div>
+                            <div class="cert-org">AHLEI Certification</div>
+                        </div>
+                        <div class="cert-item">
+                            <div class="cert-title">Food and Beverage Cost Control and Planning</div>
+                            <div class="cert-org">AHLEI Certification</div>
+                        </div>
+                        <div class="cert-item">
+                            <div class="cert-title">Microsoft Office Suite</div>
+                            <div class="cert-org">Word / PowerPoint / Excel</div>
+                        </div>
+                        <div class="cert-item">
+                            <div class="cert-title">Planning and Purchasing</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills -->
+            <section class="section">
+                <h3>Core Competencies</h3>
+                <div class="skills-grid">
+                    <div class="skill-item">⏰ Time Management</div>
+                    <div class="skill-item">🧠 Critical Thinking</div>
+                    <div class="skill-item">🔧 Problem Solving</div>
+                    <div class="skill-item">🎨 Creativity</div>
+                    <div class="skill-item">🤝 Customer Service</div>
+                </div>
+            </section>
+
+            <!-- References -->
+            <section class="section">
+                <h3>Professional References</h3>
+                <div class="ref-grid">
+                    <div class="ref-card">
+                        <div class="ref-name">Eladio Vassell</div>
+                        <div class="ref-title">Director Hospitality, Culinary and Events Programs</div>
+                        <div class="ref-email">Vasselle41091@hocking.edu</div>
+                    </div>
+                    <div class="ref-card">
+                        <div class="ref-name">Hannah Guada</div>
+                        <div class="ref-title">Vice Principal of Hocking College Student Affairs</div>
+                        <div class="ref-email">Guadah@hocking.edu</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
